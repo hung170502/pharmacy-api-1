@@ -39,7 +39,9 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.Configure<AppSettings>(builder.Configuration);
 
 string connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-
+Console.WriteLine("====================================");
+Console.WriteLine(connectionString);
+Console.WriteLine("====================================");
 builder.Services.AddDbContext<AccountContext>(options =>
     options.UseNpgsql(connectionString));
 
@@ -337,8 +339,8 @@ var app = builder.Build();
 
 #region Middleware
 
-app.UseCors("AllowAll");
-
+//app.UseCors("AllowAll");
+app.UseCors("AllowSpecificOrigins");
 // Luôn bật Swagger cho cả Development và Production
 app.UseSwagger();
 app.UseSwaggerUI(c =>
@@ -349,7 +351,7 @@ app.UseSwaggerUI(c =>
 
 // Vì giờ ảnh đã được lưu trên Cloudinary, không cần local nữa
 app.UseStaticFiles();
-
+app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseAuthentication();
