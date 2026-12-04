@@ -246,3 +246,51 @@ appsettings*.local.json
 # Uploaded files
 wwwroot/uploads/
 !wwwroot/uploads/.gitkeep
+
+# ==========================================
+# PHARMACY API - SECURITY & LOCAL CONFIG
+# ==========================================
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local application settings
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Local.json
+appsettings.*.local.json
+
+# Local secrets
+secrets.json
+secrets/
+*.secrets.json
+
+# Database credentials and connection configs
+database.local.json
+database.secrets.json
+
+# Certificates and private keys
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Logs
+logs/
+*.log
+
+# Local database files
+*.sqlite
+*.sqlite3
+*.db
+
+# IDE local settings
+.idea/
+.vscode/
+
+# Temporary files
+*.bak
+*.old
+*.orig
